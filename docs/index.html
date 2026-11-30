@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q-Day Radar · Quantum-readiness toolkit (Qiskit + IBM Quantum)</title>
+<meta name="description" content="Is your encryption ready for quantum computers? Post-quantum exposure scanner plus real Shor, Grover, QRNG and quantum-ML demos built with Qiskit for IBM Quantum.">
+<meta property="og:title" content="Q-Day Radar">
+<meta property="og:description" content="Harvest-now-decrypt-later exposure scanner + Shor/Grover/QRNG/QML on IBM Quantum.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%2300e5ff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ff3df2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <canvas id="radar" width="420" height="420" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <p class="kicker">Qiskit · IBM Quantum · NIST FIPS 203/204/205</p>
+    <h1>Q-Day Radar</h1>
+    <p class="lead">Adversaries are <b>recording encrypted traffic today</b> to decrypt it once a large quantum computer exists. Q-Day Radar shows <b>whether your own servers are exposed</b>, and runs the attack (Shor), the speed-up (Grover), and the defence ingredients (quantum randomness, quantum ML) on IBM quantum processors, with honest noisy results.</p>
+    <nav class="pills">
+      <a href="#scan">Exposure scanner</a><a href="#mosca">Am I late?</a><a href="#shor">Shor lab</a><a href="#grover">Grover</a><a href="#qrng">Quantum RNG</a><a href="#qml">Quantum ML</a><a href="#hardware">Run on IBM hardware</a>
+    </nav>
+    <p class="badges" id="badges"></p>
+  </div>
+</header>
+
+<main>
+<section id="scan">
+  <h2><span class="num">01</span> Post-quantum exposure scanner</h2>
+  <p>One ordinary handshake per server, the same one your browser makes. The scanner reads the key exchange, which is the <em>retroactive</em> harvest-now-decrypt-later risk, plus the certificate key (Shor-breakable) and the cipher (Grover). Only scan hosts you own or operate.</p>
+  <div class="cli"><code>pip install git+https://github.com/Forrest-Jones/qday-radar &amp;&amp; qday scan yourdomain.com</code></div>
+  <h3>Sample reports <small id="scan-date"></small></h3>
+  <div id="scan-cards" class="cards"></div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h3>Check a certificate in your browser</h3>
+      <p class="hint">Paste a PEM certificate (e.g. <code>openssl s_client -connect host:443 -showcerts</code>). Parsed locally; nothing leaves this page.</p>
+      <textarea id="pem" rows="7" placeholder="-----BEGIN CERTIFICATE-----"></textarea>
+      <div class="row"><button id="pem-go">Analyse certificate</button><button class="ghost" data-sample="sample_rsa.pem">RSA sample</button><button class="ghost" data-sample="sample_ec.pem">ECDSA sample</button></div>
+      <div id="pem-out" class="out"></div>
+    </div>
+    <div class="panel">
+      <h3>Check a handshake or SSH config</h3>
+      <p class="hint">Paste <code>openssl s_client</code> output, an SSH <code>KexAlgorithms</code> line, or <code>ssh -Q kex</code> / <code>nmap --script ssh2-enum-algos</code> output.</p>
+      <textarea id="hs" rows="7" placeholder="Negotiated TLS1.3 group: X25519MLKEM768&#10;or: KexAlgorithms mlkem768x25519-sha256,curve25519-sha256"></textarea>
+      <div class="row"><button id="hs-go">Analyse</button></div>
+      <div id="hs-out" class="out"></div>
+    </div>
+  </div>
+</section>
+
+<section id="mosca">
+  <h2><span class="num">02</span> Am I already late? <small>Mosca's inequality</small></h2>
+  <p>If <b>x</b> (how long your data must stay secret) + <b>y</b> (how long migration takes) &gt; <b>z</b> (years until a quantum computer can break RSA/ECC), data you send today is already at risk.</p>
+  <div class="mosca">
+    <label>x · shelf life of your data <output id="xv"></output><input id="x" type="range" min="0" max="30" value="10"></label>
+    <label>y · migration time <output id="yv"></output><input id="y" type="range" min="0" max="15" value="5"></label>
+    <label>z · years to a cryptographically relevant QC <output id="zv"></output><input id="z" type="range" min="2" max="30" value="10"></label>
+    <div id="mosca-bar" class="mbar"></div>
+    <p id="mosca-out" class="verdict"></p>
+    <p class="hint">Context: NIST IR 8547 (draft) deprecates RSA/ECC for key establishment after 2030 and disallows it after 2035. Resource estimates have dropped from ~20M qubits (2019) to under 1M noisy qubits for RSA-2048 (Gidney, arXiv:2505.15917, 2025). Nobody knows z; Q-Day Radar lets you set it.</p>
+  </div>
+</section>
+
+<section id="shor">
+  <h2><span class="num">03</span> Shor lab: factoring 15 on a quantum processor</h2>
+  <p>Phase estimation finds the period <i>r</i> of 7<sup>x</sup> mod 15 (r = 4); continued fractions and gcd(7<sup>2</sup>±1, 15) then give <b>3 × 5</b>. Same pipeline as RSA-2048, about 2,000 bits smaller.</p>
+  <div id="shor-charts" class="charts"></div>
+  <div id="shor-table"></div>
+  <div class="panel reality">
+    <h3>Reality check: how far is this from breaking RSA-2048?</h3>
+    <div class="cmp" id="cmp"></div>
+    <p class="hint">Honesty note: the modular multipliers are compiled for N = 15 (rotations and NOTs), as in every published "factor 15" demo (Smolin et al., Nature 2013). What runs on hardware is genuine quantum phase estimation plus the inverse QFT. Noise is why the bars smear on real devices; error correction is the gap.</p>
+  </div>
+</section>
+
+<section id="grover">
+  <h2><span class="num">04</span> Grover search: why AES-128 becomes about 64-bit, not zero</h2>
+  <p>Find 1 marked item among 8 in two oracle calls. Random guessing gives 12.5%. Grover's quadratic speed-up is why NIST suggests AES-256 for long-lived secrets, and why symmetric crypto survives the quantum era.</p>
+  <div id="grover-charts" class="charts"></div>
+</section>
+
+<section id="qrng">
+  <h2><span class="num">05</span> Quantum random numbers with health tests</h2>
+  <p>Eight qubits in superposition, measured. Real devices are physically random but <b>biased by readout error</b>, so every batch goes through NIST SP 800-90B-style health tests, von Neumann debiasing and SHA-256 conditioning before a seed is minted.</p>
+  <div class="grid2">
+    <div class="panel"><h3>Raw bits <small id="qrng-src"></small></h3><canvas id="bits" width="512" height="256"></canvas><div id="bias"></div></div>
+    <div class="panel"><h3>Health tests</h3><div id="qrng-tests"></div>
+      <p class="seed">Seed (SHA-256): <code id="seed"></code></p>
+      <p class="hint">This published seed is a demo, so never use it as a key. Run <code>qday qrng --backend ibm</code> yourself to mint private seeds. This is a hardware QRNG, not "certified" device-independent randomness (that needs Bell tests or random-circuit-sampling verification).</p>
+    </div>
+  </div>
+</section>
+
+<section id="qml">
+  <h2><span class="num">06</span> Quantum ML vs. classical on phishing detection: an honest benchmark</h2>
+  <p>A QSVC with a ZZFeatureMap quantum kernel classifies websites from the UCI Phishing Websites dataset (CC BY 4.0), compressed to 4 features, so 4 qubits. Kernel bandwidth is chosen by cross-validation on the training set only.</p>
+  <div class="grid2">
+    <div class="panel"><h3>Test accuracy</h3><div id="qml-bars"></div><p id="qml-verdict" class="verdict"></p></div>
+    <div class="panel"><h3>Bandwidth sweep (5-fold CV)</h3><div id="qml-sweep"></div><h3>Quantum kernel matrix (12 samples)</h3><canvas id="kernel" width="240" height="240"></canvas></div>
+  </div>
+  <p class="hint">"Is quantum ML the final boss?" Not yet for tabular data. Classical models match or beat it here. The honest value is the pipeline, ready for data with real quantum structure.</p>
+</section>
+
+<section id="hardware">
+  <h2><span class="num">07</span> Run it on real IBM quantum hardware (free)</h2>
+  <ol class="steps">
+    <li>Create a free account at <a href="https://quantum.cloud.ibm.com" rel="noopener">quantum.cloud.ibm.com</a>. The Open Plan gives about 10 minutes of QPU time per month.</li>
+    <li>Create an <b>API key</b> on the dashboard and copy it. Optionally copy your <b>instance CRN</b>.</li>
+    <li>Locally: <code>qday ibm-login</code> (saved to <code>~/.qiskit/</code>, never the repo), then <code>qday demo --backend ibm</code>. Or in GitHub: add the repository secret <code>IBM_QUANTUM_TOKEN</code> and run the <b>“Run on IBM Quantum”</b> workflow. Results are committed here with their job IDs.</li>
+  </ol>
+  <div id="hw-status" class="panel"></div>
+</section>
+</main>
+
+<footer>
+  <p>MIT licensed · Built with Qiskit, qiskit-ibm-runtime, qiskit-machine-learning · <a href="https://github.com/Forrest-Jones/qday-radar">Source on GitHub</a> · Every result is labelled SIMULATOR or REAL HARDWARE.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

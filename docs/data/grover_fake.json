@@ -1,0 +1,42 @@
+{
+  "marked": "101",
+  "iterations": 2,
+  "success_rate": 0.734375,
+  "random_guess": 0.125,
+  "counts": {
+    "110": 126,
+    "101": 3008,
+    "100": 176,
+    "001": 222,
+    "111": 216,
+    "011": 131,
+    "000": 119,
+    "010": 98
+  },
+  "run": {
+    "backend": "fake_brisbane",
+    "mode": "fake",
+    "shots": 4096,
+    "job_id": null,
+    "transpiled_depth": [
+      178
+    ],
+    "two_qubit_gates": [
+      37
+    ],
+    "counts": [
+      {
+        "110": 126,
+        "101": 3008,
+        "100": 176,
+        "001": 222,
+        "111": 216,
+        "011": 131,
+        "000": 119,
+        "010": 98
+      }
+    ]
+  },
+  "generated_at": "2026-11-30T22:17:33+00:00",
+  "label": "SIMULATOR (IBM device noise model)"
+}

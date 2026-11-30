@@ -1,0 +1,77 @@
+{
+  "N": 15,
+  "a": 7,
+  "n_count": 3,
+  "true_period": 4,
+  "outcomes": [
+    {
+      "bits": "000",
+      "phase": 0.0,
+      "count": 968,
+      "period": null,
+      "factors": null
+    },
+    {
+      "bits": "010",
+      "phase": 0.25,
+      "count": 1065,
+      "period": 4,
+      "factors": [
+        3,
+        5
+      ]
+    },
+    {
+      "bits": "100",
+      "phase": 0.5,
+      "count": 1020,
+      "period": 4,
+      "factors": [
+        3,
+        5
+      ]
+    },
+    {
+      "bits": "110",
+      "phase": 0.75,
+      "count": 1043,
+      "period": 4,
+      "factors": [
+        3,
+        5
+      ]
+    }
+  ],
+  "success_rate": 0.763671875,
+  "ideal_peak_mass": 1.0,
+  "ideal_peaks": [
+    "000",
+    "010",
+    "100",
+    "110"
+  ],
+  "factored": true,
+  "run": {
+    "backend": "aer_simulator",
+    "mode": "ideal",
+    "shots": 4096,
+    "job_id": null,
+    "transpiled_depth": [
+      25
+    ],
+    "two_qubit_gates": [
+      23
+    ],
+    "counts": [
+      {
+        "100": 1020,
+        "000": 968,
+        "010": 1065,
+        "110": 1043
+      }
+    ]
+  },
+  "logical_qubits": 7,
+  "generated_at": "2026-11-30T22:21:50+00:00",
+  "label": "SIMULATOR (noiseless)"
+}

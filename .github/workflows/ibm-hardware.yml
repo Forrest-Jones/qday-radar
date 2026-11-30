@@ -1,0 +1,44 @@
+name: Run on IBM Quantum (real hardware)
+# Manual only. Needs the repository secret IBM_QUANTUM_TOKEN (free API key from
+# https://quantum.cloud.ibm.com). Optional secret IBM_QUANTUM_INSTANCE (instance CRN).
+# Uses ~30 s of the free 10 min/month Open Plan. Results (with job IDs) are committed to docs/data.
+on:
+  workflow_dispatch:
+    inputs:
+      backend:
+        description: "IBM backend name (blank = least busy)"
+        required: false
+        default: ""
+      shots:
+        description: "Shots per circuit"
+        required: false
+        default: "1024"
+permissions:
+  contents: write
+concurrency: ibm-hardware
+jobs:
+  hardware:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Run Shor, Grover and QRNG on IBM hardware
+        env:
+          IBM_QUANTUM_TOKEN: ${{ secrets.IBM_QUANTUM_TOKEN }}
+          IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
+        run: |
+          if [ -z "$IBM_QUANTUM_TOKEN" ]; then echo "::error::Add the IBM_QUANTUM_TOKEN repository secret first"; exit 1; fi
+          ARGS="--backend ibm --shots ${{ github.event.inputs.shots }}"
+          if [ -n "${{ github.event.inputs.backend }}" ]; then ARGS="$ARGS --device ${{ github.event.inputs.backend }}"; fi
+          qday demo $ARGS --out-dir docs/data
+      - name: Commit results
+        run: |
+          git config user.name "qday-radar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          git commit -m "Real IBM Quantum hardware results" || echo "nothing to commit"
+          git push

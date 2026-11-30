@@ -1,0 +1,42 @@
+{
+  "marked": "101",
+  "iterations": 2,
+  "success_rate": 0.9423828125,
+  "random_guess": 0.125,
+  "counts": {
+    "101": 3860,
+    "110": 30,
+    "000": 28,
+    "111": 33,
+    "001": 32,
+    "010": 38,
+    "011": 39,
+    "100": 36
+  },
+  "run": {
+    "backend": "aer_simulator",
+    "mode": "ideal",
+    "shots": 4096,
+    "job_id": null,
+    "transpiled_depth": [
+      10
+    ],
+    "two_qubit_gates": [
+      4
+    ],
+    "counts": [
+      {
+        "101": 3860,
+        "110": 30,
+        "000": 28,
+        "111": 33,
+        "001": 32,
+        "010": 38,
+        "011": 39,
+        "100": 36
+      }
+    ]
+  },
+  "generated_at": "2026-11-30T22:21:50+00:00",
+  "label": "SIMULATOR (noiseless)"
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "target": "forrest-jones.github.io:443",
+    "kind": "tls",
+    "scanned_at": "2026-11-30T22:17:40+00:00",
+    "protocol": "TLSv1.3",
+    "certificate": {
+      "key_type": "RSA",
+      "key_bits": 2048,
+      "signature_algorithm": "sha256WithRSAEncryption",
+      "subject": "CN=*.github.io",
+      "issuer": "CN=YR1,O=Let's Encrypt,C=US",
+      "not_after": "2026-12-29T23:44:45+00:00"
+    },
+    "tool": "openssl 3.5.9",
+    "findings": {
+      "protocol": "TLSv1.3",
+      "kex": {
+        "name": "X25519MLKEM768",
+        "pq": true,
+        "status": "safe",
+        "detail": "Hybrid post-quantum key exchange (ML-KEM, FIPS 203). Recorded traffic stays confidential even against a future quantum computer."
+      },
+      "key": {
+        "status": "shor",
+        "detail": "RSA-2048: breakable by Shor's algorithm. Impersonation risk only AFTER Q-day (not retroactive), so plan an ML-DSA migration as CAs and browsers ship it."
+      },
+      "cipher": {
+        "status": "ok",
+        "detail": "TLS_AES_128_GCM_SHA256: AES-128 is still accepted by NIST against Grover (impractical at scale); prefer AES-256 for decades-long secrets."
+      }
+    },
+    "grade": "A",
+    "score": 87,
+    "advice": [
+      "Inventory certificates/host keys (crypto-agility). Track ML-DSA (FIPS 204) certificate support at your CA; keep lifetimes short so you can rotate fast.",
+      "Prioritise by Mosca's inequality: if (years data must stay secret) + (years to migrate) > (years until a quantum computer), you are already late."
+    ]
+  },
+  {
+    "target": "www.cloudflare.com:443",
+    "kind": "tls",
+    "scanned_at": "2026-11-30T22:17:40+00:00",
+    "protocol": "TLSv1.3",
+    "certificate": {
+      "key_type": "ECDSA secp256r1",
+      "key_bits": 256,
+      "signature_algorithm": "ecdsa-with-SHA256",
+      "subject": "CN=www.cloudflare.com",
+      "issuer": "CN=WE1,O=Google Trust Services,C=US",
+      "not_after": "2027-02-14T18:06:04+00:00"
+    },
+    "tool": "openssl 3.5.9",
+    "findings": {
+      "protocol": "TLSv1.3",
+      "kex": {
+        "name": "X25519MLKEM768",
+        "pq": true,
+        "status": "safe",
+        "detail": "Hybrid post-quantum key exchange (ML-KEM, FIPS 203). Recorded traffic stays confidential even against a future quantum computer."
+      },
+      "key": {
+        "status": "shor",
+        "detail": "ECDSA secp256r1-256: breakable by Shor's algorithm. Impersonation risk only AFTER Q-day (not retroactive), so plan an ML-DSA migration as CAs and browsers ship it."
+      },
+      "cipher": {
+        "status": "safe",
+        "detail": "TLS_AES_256_GCM_SHA384: 256-bit symmetric security; Grover leaves ~128-bit, which is fine."
+      }
+    },
+    "grade": "A",
+    "score": 90,
+    "advice": [
+      "Inventory certificates/host keys (crypto-agility). Track ML-DSA (FIPS 204) certificate support at your CA; keep lifetimes short so you can rotate fast.",
+      "Prioritise by Mosca's inequality: if (years data must stay secret) + (years to migrate) > (years until a quantum computer), you are already late."
+    ]
+  },
+  {
+    "target": "github.com:443",
+    "kind": "tls",
+    "scanned_at": "2026-11-30T22:17:40+00:00",
+    "protocol": "TLSv1.3",
+    "certificate": {
+      "key_type": "ECDSA secp256r1",
+      "key_bits": 256,
+      "signature_algorithm": "ecdsa-with-SHA256",
+      "subject": "CN=github.com",
+      "issuer": "CN=Sectigo Public Server Authentication CA DV E36,O=Sectigo Limited,C=GB",
+      "not_after": "2027-01-27T23:59:59+00:00"
+    },
+    "tool": "openssl 3.5.9",
+    "findings": {
+      "protocol": "TLSv1.3",
+      "kex": {
+        "name": "X25519",
+        "pq": false,
+        "status": "exposed",
+        "detail": "Classical (EC)DH key exchange. Traffic recorded today can be decrypted once a cryptographically relevant quantum computer exists (Shor). Enable X25519MLKEM768."
+      },
+      "key": {
+        "status": "shor",
+        "detail": "ECDSA secp256r1-256: breakable by Shor's algorithm. Impersonation risk only AFTER Q-day (not retroactive), so plan an ML-DSA migration as CAs and browsers ship it."
+      },
+      "cipher": {
+        "status": "ok",
+        "detail": "TLS_AES_128_GCM_SHA256: AES-128 is still accepted by NIST against Grover (impractical at scale); prefer AES-256 for decades-long secrets."
+      }
+    },
+    "grade": "C",
+    "score": 42,
+    "advice": [
+      "Enable hybrid ML-KEM key exchange: OpenSSL >= 3.5 / BoringSSL / Go >= 1.24 / Cloudflare & most CDNs offer X25519MLKEM768 - in nginx: `ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;`",
+      "Inventory certificates/host keys (crypto-agility). Track ML-DSA (FIPS 204) certificate support at your CA; keep lifetimes short so you can rotate fast.",
+      "Prioritise by Mosca's inequality: if (years data must stay secret) + (years to migrate) > (years until a quantum computer), you are already late."
+    ]
+  },
+  {
+    "target": "www.wikipedia.org:443",
+    "kind": "tls",
+    "scanned_at": "2026-11-30T22:17:40+00:00",
+    "protocol": "TLSv1.3",
+    "certificate": {
+      "key_type": "ECDSA secp256r1",
+      "key_bits": 256,
+      "signature_algorithm": "ecdsa-with-SHA384",
+      "subject": "CN=*.wikipedia.org",
+      "issuer": "CN=YE2,O=Let's Encrypt,C=US",
+      "not_after": "2027-01-02T18:34:50+00:00"
+    },
+    "tool": "openssl 3.5.9",
+    "findings": {
+      "protocol": "TLSv1.3",
+      "kex": {
+        "name": "X25519",
+        "pq": false,
+        "status": "exposed",
+        "detail": "Classical (EC)DH key exchange. Traffic recorded today can be decrypted once a cryptographically relevant quantum computer exists (Shor). Enable X25519MLKEM768."
+      },
+      "key": {
+        "status": "shor",
+        "detail": "ECDSA secp256r1-256: breakable by Shor's algorithm. Impersonation risk only AFTER Q-day (not retroactive), so plan an ML-DSA migration as CAs and browsers ship it."
+      },
+      "cipher": {
+        "status": "ok",
+        "detail": "TLS_AES_128_GCM_SHA256: AES-128 is still accepted by NIST against Grover (impractical at scale); prefer AES-256 for decades-long secrets."
+      }
+    },
+    "grade": "C",
+    "score": 42,
+    "advice": [
+      "Enable hybrid ML-KEM key exchange: OpenSSL >= 3.5 / BoringSSL / Go >= 1.24 / Cloudflare & most CDNs offer X25519MLKEM768 - in nginx: `ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;`",
+      "Inventory certificates/host keys (crypto-agility). Track ML-DSA (FIPS 204) certificate support at your CA; keep lifetimes short so you can rotate fast.",
+      "Prioritise by Mosca's inequality: if (years data must stay secret) + (years to migrate) > (years until a quantum computer), you are already late."
+    ]
+  },
+  {
+    "target": "www.amazon.com:443",
+    "kind": "tls",
+    "scanned_at": "2026-11-30T22:17:41+00:00",
+    "protocol": "TLSv1.3",
+    "certificate": {
+      "key_type": "RSA",
+      "key_bits": 2048,
+      "signature_algorithm": "sha256WithRSAEncryption",
+      "subject": "CN=www.amazon.com",
+      "issuer": "CN=Amazon RSA 2048 M04,O=Amazon,C=US",
+      "not_after": "2027-01-11T23:59:59+00:00"
+    },
+    "tool": "openssl 3.5.9",
+    "findings": {
+      "protocol": "TLSv1.3",
+      "kex": {
+        "name": "X25519MLKEM768",
+        "pq": true,
+        "status": "safe",
+        "detail": "Hybrid post-quantum key exchange (ML-KEM, FIPS 203). Recorded traffic stays confidential even against a future quantum computer."
+      },
+      "key": {
+        "status": "shor",
+        "detail": "RSA-2048: breakable by Shor's algorithm. Impersonation risk only AFTER Q-day (not retroactive), so plan an ML-DSA migration as CAs and browsers ship it."
+      },
+      "cipher": {
+        "status": "ok",
+        "detail": "TLS_AES_128_GCM_SHA256: AES-128 is still accepted by NIST against Grover (impractical at scale); prefer AES-256 for decades-long secrets."
+      }
+    },
+    "grade": "A",
+    "score": 87,
+    "advice": [
+      "Inventory certificates/host keys (crypto-agility). Track ML-DSA (FIPS 204) certificate support at your CA; keep lifetimes short so you can rotate fast.",
+      "Prioritise by Mosca's inequality: if (years data must stay secret) + (years to migrate) > (years until a quantum computer), you are already late."
+    ]
+  }
+]
