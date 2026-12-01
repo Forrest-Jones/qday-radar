@@ -78,15 +78,28 @@ The dashboard also has **in-browser** analysers: paste a PEM certificate, `opens
 
 One demo run is 3 small circuits × 1024 shots. Queue time varies; QPU time is a few seconds per circuit.
 
-## Results so far (simulator, Nov 2026)
+## Results so far (simulator + real hardware, Nov 2026)
 
-| Experiment | Ideal simulator | FakeBrisbane noise model | Real IBM QPU |
+| Experiment | Ideal simulator | FakeBrisbane noise model | Real IBM QPU (`ibm_marrakesh`, 30 Nov 2026) |
 |---|---|---|---|
-| Shor N=15, a=7: shots yielding 3×5 | 76% | 70% (201 two-qubit gates after transpile) | run the workflow |
-| Grover 3-qubit: marked state found | 94% | 73% (random = 12.5%) | run the workflow |
-| QRNG raw min-entropy / NIST health tests | 0.997 / pass | 0.9999 / pass | run the workflow |
+| Shor N=15, a=7: shots yielding 3×5 | 76% | 70% (201 two-qubit gates after transpile) | **70.1%** (203 two-qubit gates; factored 15 = 3 × 5) |
+| Grover 3-qubit: marked state found | 94% | 73% (random = 12.5%) | **76.0%** (778 / 1024 shots on marked state `101`) |
+| QRNG raw min-entropy / NIST health tests | 0.997 / pass | 0.9999 / pass | **0.991 / all four health tests pass** |
 
 **Quantum ML (UCI Phishing Websites, 120 train / 120 test, exact statevector kernel):** QSVC with 4 qubits scored **85.8%**, against SVC-RBF on the same 4 features (86.7%), logistic regression (84.2%) and SVC-RBF on all 30 features (91.7%). In plain terms, there is **no quantum advantage on classical tabular data**, which is the honest state of the field. Kernel bandwidth matters a lot: 74% at bandwidth 1.0, 85% at 0.25 ([Shaydulin & Wild 2022](https://doi.org/10.1103/PhysRevA.106.042407)).
+
+
+## Real hardware run
+
+Ran the three demo circuits on real IBM Quantum hardware on **30 November 2026, 6:48 PM CT** (America/Chicago), using the free Open Plan instance `open-instance` (us-east). The least-busy operational QPU at submit time was **`ibm_marrakesh`** (156 qubits, empty queue). Each circuit used 1024 shots.
+
+| Experiment | Backend | Job ID | Result |
+|---|---|---|---|
+| Shor period finding, N=15, a=7 | `ibm_marrakesh` | `dc71ifuq4uuc73acddpg` | Factored **15 = 3 × 5**. Success rate **70.1%** (shots whose measured phase yields the true period / factors). Transpiled depth 558, 203 two-qubit gates. |
+| Grover 3-qubit search, marked `101` | `ibm_marrakesh` | `dc71iiuq4uuc73acde2g` | Marked state found in **76.0%** of shots (778 / 1024; random guess = 12.5%). Transpiled depth 134, 37 two-qubit gates. |
+| QRNG, 8 qubits | `ibm_marrakesh` | `dc71ildhdvas73bt8v50` | Raw min-entropy **0.991** bits/bit (8192 raw bits). NIST SP 800-90B-style monobit, runs, repetition-count and adaptive-proportion tests all **passed**. Transpiled depth 4. |
+
+Job IDs can be looked up on the [IBM Quantum dashboard](https://quantum.cloud.ibm.com). Full counts and health-test details are in `docs/data/shor_ibm.json`, `docs/data/grover_ibm.json` and `docs/data/qrng_ibm.json`, and are shown on the live dashboard.
 
 ## Honesty notes
 

@@ -1,12 +1,15 @@
 {
  "files": [
   "grover_fake.json",
+  "grover_ibm.json",
   "grover_ideal.json",
   "qml.json",
   "qrng_fake.json",
+  "qrng_ibm.json",
   "qrng_ideal.json",
   "scans.json",
   "shor_fake.json",
+  "shor_ibm.json",
   "shor_ideal.json"
  ]
 }

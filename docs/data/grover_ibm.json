@@ -1,0 +1,42 @@
+{
+  "marked": "101",
+  "iterations": 2,
+  "success_rate": 0.759765625,
+  "random_guess": 0.125,
+  "counts": {
+    "100": 51,
+    "001": 50,
+    "101": 778,
+    "010": 25,
+    "111": 27,
+    "000": 35,
+    "110": 28,
+    "011": 30
+  },
+  "run": {
+    "backend": "ibm_marrakesh",
+    "mode": "ibm",
+    "shots": 1024,
+    "job_id": "dc71iiuq4uuc73acde2g",
+    "transpiled_depth": [
+      134
+    ],
+    "two_qubit_gates": [
+      37
+    ],
+    "counts": [
+      {
+        "100": 51,
+        "001": 50,
+        "101": 778,
+        "010": 25,
+        "111": 27,
+        "000": 35,
+        "110": 28,
+        "011": 30
+      }
+    ]
+  },
+  "generated_at": "2026-12-01T00:48:16+00:00",
+  "label": "REAL IBM QUANTUM HARDWARE"
+}

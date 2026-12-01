@@ -1,0 +1,109 @@
+{
+  "N": 15,
+  "a": 7,
+  "n_count": 3,
+  "true_period": 4,
+  "outcomes": [
+    {
+      "bits": "000",
+      "phase": 0.0,
+      "count": 269,
+      "period": null,
+      "factors": null
+    },
+    {
+      "bits": "001",
+      "phase": 0.125,
+      "count": 8,
+      "period": 8,
+      "factors": null
+    },
+    {
+      "bits": "010",
+      "phase": 0.25,
+      "count": 226,
+      "period": 4,
+      "factors": [
+        3,
+        5
+      ]
+    },
+    {
+      "bits": "011",
+      "phase": 0.375,
+      "count": 9,
+      "period": 8,
+      "factors": null
+    },
+    {
+      "bits": "100",
+      "phase": 0.5,
+      "count": 278,
+      "period": 4,
+      "factors": [
+        3,
+        5
+      ]
+    },
+    {
+      "bits": "101",
+      "phase": 0.625,
+      "count": 7,
+      "period": 8,
+      "factors": null
+    },
+    {
+      "bits": "110",
+      "phase": 0.75,
+      "count": 214,
+      "period": 4,
+      "factors": [
+        3,
+        5
+      ]
+    },
+    {
+      "bits": "111",
+      "phase": 0.875,
+      "count": 13,
+      "period": 8,
+      "factors": null
+    }
+  ],
+  "success_rate": 0.701171875,
+  "ideal_peak_mass": 0.9638671875,
+  "ideal_peaks": [
+    "000",
+    "010",
+    "100",
+    "110"
+  ],
+  "factored": true,
+  "run": {
+    "backend": "ibm_marrakesh",
+    "mode": "ibm",
+    "shots": 1024,
+    "job_id": "dc71ifuq4uuc73acddpg",
+    "transpiled_depth": [
+      558
+    ],
+    "two_qubit_gates": [
+      203
+    ],
+    "counts": [
+      {
+        "010": 226,
+        "000": 269,
+        "100": 278,
+        "110": 214,
+        "101": 7,
+        "011": 9,
+        "111": 13,
+        "001": 8
+      }
+    ]
+  },
+  "logical_qubits": 7,
+  "generated_at": "2026-12-01T00:48:07+00:00",
+  "label": "REAL IBM QUANTUM HARDWARE"
+}
